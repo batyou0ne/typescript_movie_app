@@ -1,0 +1,18 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Movie {
+  id          Int      @id @default(autoincrement())
+  title       String
+  type        String
+  rating      Int?
+  watched     Boolean  @default(false)
+  year        Int
+  posterPath  String?
+  createdAt   DateTime @default(now())
+}
